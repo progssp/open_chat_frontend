@@ -184,7 +184,7 @@ export function showEditProfileModal() {
     document.getElementById("edit-profile-modal").classList.remove("invisible");
     if (getCurrentUser() !== null) {
       document.getElementById("edit_profile_preview").src =
-        `${backend_images_route}${getCurrentUser().icon}`;
+        `${getCurrentUser().icon}`;
       document.getElementById("edit_profile_fname").value =
         `${getCurrentUser().user_first_name}`;
       document.getElementById("edit_profile_lname").value =
@@ -197,7 +197,7 @@ export function showEditProfileModal() {
 
 export function fetchImage(image_url, tag_to_place) {
   // console.log(tag_to_place);
-  fetch(`${backend_images_route}${image_url}`)
+  fetch(`${image_url}`)
     .then((response) => response.blob())
     .then((blob) => {
       const image_url = URL.createObjectURL(blob);

@@ -17,7 +17,7 @@ import {
 import {
     subscribeSocket,
     subs_video_channel,
-backend_images_route,
+
 } from "../../utilities/ExtraUtility";
 let channel = subscribeSocket();
 let video_channel = subs_video_channel();
@@ -284,7 +284,7 @@ export default function VideoCall() {
             document.getElementById("call-request-modal").classList.remove("invisible");
             document.getElementById("call_from_span").innerHTML = "";
             document.getElementById("call_from_name_span").innerHTML = data.callee.callee_name;
-            document.getElementById("call_from_image").style.backgroundImage = `url('${backend_images_route}${data.callee.callee_icon}`;
+            document.getElementById("call_from_image").style.backgroundImage = `url('${data.callee.callee_icon}`;
             document.getElementById("accept_call_btn").style.display = `none`;
             timeout = setTimeout(() => {
                 triggerChannelEvent(video_channel, "client-unanswered-call", {
@@ -304,7 +304,7 @@ export default function VideoCall() {
             document.getElementById("call-request-modal").classList.remove("invisible");
             document.getElementById("call_from_span").innerHTML = parseInt(data.from.id);
             document.getElementById("call_from_name_span").innerHTML = data.from.user_first_name;
-            document.getElementById("call_from_image").style.backgroundImage = `url('${backend_images_route}${data.from.icon}`;
+            document.getElementById("call_from_image").style.backgroundImage = `url('${data.from.icon}`;
             document.getElementById("accept_call_btn").style.display = `block`;
             timeout = setTimeout(() => {
                 triggerChannelEvent(video_channel, "client-unanswered-call", {

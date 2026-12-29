@@ -1,7 +1,7 @@
 import React from 'react';
 import moment from 'moment';
 import { getCurrentUser } from '../../utilities/ExtraUtility';
-import { backend_images_route,info_message } from '../../utilities/ExtraUtility';
+import { info_message } from '../../utilities/ExtraUtility';
 
 export default function Message(props){
     
@@ -32,7 +32,7 @@ export default function Message(props){
                                         (data.file_path !== null)?
                                             JSON.parse(data.file_path).map((item,index)=>
                                             (
-                                                <div key={index} className='shadow-md m-1 bg-no-repeat w-52 h-52 bg-cover rounded bg-center md:w-40 md:h-40' style={{backgroundSize:'cover',backgroundImage:`url(${backend_images_route}${item})`}}></div>
+                                                <div key={index} className='shadow-md m-1 bg-no-repeat w-52 h-52 bg-cover rounded bg-center md:w-40 md:h-40' style={{backgroundSize:'cover',backgroundImage:`url(${item})`}}></div>
                                             ))
                                             :
                                             null
@@ -77,7 +77,7 @@ export default function Message(props){
                                         (data.file_path !== null)?
                                             JSON.parse(data.file_path).map((item,index)=>
                                             (
-                                                <div key={index} className='shadow-md m-1 bg-no-repeat w-52 h-52 bg-cover rounded bg-center md:w-40 md:h-40' style={{backgroundSize:'cover',backgroundImage:`url(${backend_images_route}${item})`}}></div>
+                                                <div key={index} className='shadow-md m-1 bg-no-repeat w-52 h-52 bg-cover rounded bg-center md:w-40 md:h-40' style={{backgroundSize:'cover',backgroundImage:`url(${item})`}}></div>
                                             ))
                                             :
                                             null

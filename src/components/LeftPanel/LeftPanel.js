@@ -5,7 +5,7 @@ import { faBars,faPhone,faSearch } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 // import { useNavigate } from 'react-router-dom';
 import { ChatterContext } from '../../contexts/ChatterContext';
-import {main_route,channel_for_left_panel,main_api_route,backend_images_route,getCurrentUser,getCurrentUserToken,subscribeSocket,isChatAndSenderSame} from '../../utilities/ExtraUtility';
+import {main_route,channel_for_left_panel,main_api_route,getCurrentUser,getCurrentUserToken,subscribeSocket,isChatAndSenderSame} from '../../utilities/ExtraUtility';
 
 let cur_user = null;
 let this_user= null;
@@ -349,12 +349,12 @@ function LeftPanel() {
                         <div>
                             {
                             (item.message_type.indexOf("group") > -1)?
-                                (<div id={`g_icon_${item.id}`} className='shadow-md bg-no-repeat w-14 h-14 bg-cover rounded-full bg-center md:w-14 md:h-14' style={{backgroundSize:'cover',backgroundImage:`url(${backend_images_route}${item.icon})`}}></div>)
+                                (<div id={`g_icon_${item.id}`} className='shadow-md bg-no-repeat w-14 h-14 bg-cover rounded-full bg-center md:w-14 md:h-14' style={{backgroundSize:'cover',backgroundImage:`url(${item.icon})`}}></div>)
                                 :
                                 (parseInt(item.sender_id) === parseInt(this_user))?
-                                (<div  id={`oto_icon_${item.receiver_id}`} className='shadow-md bg-no-repeat w-14 h-14 bg-cover rounded-full bg-center md:w-14 md:h-14' style={{backgroundSize:'cover',backgroundImage:`url(${backend_images_route}${item.receiver_icon})`}}></div>)
+                                (<div  id={`oto_icon_${item.receiver_id}`} className='shadow-md bg-no-repeat w-14 h-14 bg-cover rounded-full bg-center md:w-14 md:h-14' style={{backgroundSize:'cover',backgroundImage:`url(${item.receiver_icon})`}}></div>)
                                 :
-                                (<div id={`oto_icon_${item.sender_id}`} className='shadow-md bg-no-repeat w-14 h-14 bg-cover rounded-full bg-center md:w-14 md:h-14' style={{backgroundSize:'cover',backgroundImage:`url(${backend_images_route}${item.sender_icon})`}}></div>)
+                                (<div id={`oto_icon_${item.sender_id}`} className='shadow-md bg-no-repeat w-14 h-14 bg-cover rounded-full bg-center md:w-14 md:h-14' style={{backgroundSize:'cover',backgroundImage:`url(${item.sender_icon})`}}></div>)
                             }
                             
                         </div>
@@ -443,12 +443,12 @@ function LeftPanel() {
                             <div>
                                 {
                                 (item.message_type.indexOf("group") > -1)?
-                                    (<div id={`g_icon_${item.id}`} className='shadow-md bg-no-repeat w-14 h-14 bg-cover rounded-full bg-center md:w-14 md:h-14' style={{backgroundSize:'cover',backgroundImage:`url(${backend_images_route}${item.icon})`}}></div>)
+                                    (<div id={`g_icon_${item.id}`} className='shadow-md bg-no-repeat w-14 h-14 bg-cover rounded-full bg-center md:w-14 md:h-14' style={{backgroundSize:'cover',backgroundImage:`url(${item.icon})`}}></div>)
                                     :
                                     (parseInt(item.sender_id) === parseInt(this_user))?
-                                    (<div  id={`oto_icon_${item.receiver_id}`} className='shadow-md bg-no-repeat w-14 h-14 bg-cover rounded-full bg-center md:w-14 md:h-14' style={{backgroundSize:'cover',backgroundImage:`url(${backend_images_route}${item.receiver_icon})`}}></div>)
+                                    (<div  id={`oto_icon_${item.receiver_id}`} className='shadow-md bg-no-repeat w-14 h-14 bg-cover rounded-full bg-center md:w-14 md:h-14' style={{backgroundSize:'cover',backgroundImage:`url(${item.receiver_icon})`}}></div>)
                                     :
-                                    (<div id={`oto_icon_${item.sender_id}`} className='shadow-md bg-no-repeat w-14 h-14 bg-cover rounded-full bg-center md:w-14 md:h-14' style={{backgroundSize:'cover',backgroundImage:`url(${backend_images_route}${item.sender_icon})`}}></div>)
+                                    (<div id={`oto_icon_${item.sender_id}`} className='shadow-md bg-no-repeat w-14 h-14 bg-cover rounded-full bg-center md:w-14 md:h-14' style={{backgroundSize:'cover',backgroundImage:`url(${item.sender_icon})`}}></div>)
                                 }
                                 
                             </div>
@@ -543,7 +543,7 @@ function LeftPanel() {
                             {search_users.map((item)=>(
                                 <div key={item.id} search_user_id={item.id} onClick={change_chatter_from_search_users} className="w-full px-2 py-5 m-0 flex align-middle cursor-pointer bg-gray-300 hover:bg-[rgb(5,104,153)]" style={{transition:'0.3s'}}>
                                 
-                                    <div id={`g_icon_${item.id}`} className='shadow-md bg-no-repeat w-30 h-30 bg-cover rounded-full bg-center md:w-14 md:h-14' style={{backgroundSize:'cover',backgroundImage:`url(${backend_images_route}${item.icon})`}}></div>
+                                    <div id={`g_icon_${item.id}`} className='shadow-md bg-no-repeat w-30 h-30 bg-cover rounded-full bg-center md:w-14 md:h-14' style={{backgroundSize:'cover',backgroundImage:`url(${item.icon})`}}></div>
                                     <div className='ml-3 self-center text-lg'><span>{item.user_first_name}</span></div>
                                 
                                             

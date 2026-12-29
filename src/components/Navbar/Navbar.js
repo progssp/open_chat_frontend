@@ -49,6 +49,22 @@ export default function Navbar(){
         // window.location.href = main_route;
     }
 
+    function changeEditProfileModalDisplay(){
+        if (document.getElementById("edit-profile-modal").classList.contains("invisible")) {
+            document.getElementById("edit-profile-modal").classList.remove("invisible");
+            if (getCurrentUser() !== null) {
+              document.getElementById("edit_profile_preview").src =
+                `${getCurrentUser().icon}`;
+              document.getElementById("edit_profile_fname").value =
+                `${getCurrentUser().user_first_name}`;
+              document.getElementById("edit_profile_lname").value =
+                `${getCurrentUser().user_last_name}`;
+              document.getElementById("edit_profile_email").value =
+                `${getCurrentUser().email}`;
+            }
+          }
+    }
+
     function changeModalDisplay(){
         if(document.getElementById("create-group-modal1").classList.contains("invisible")){
             document.getElementById("create-group-modal1").classList.remove("invisible");
@@ -104,11 +120,14 @@ export default function Navbar(){
                             <li onClick={changeModalDisplay} className="cursor-pointer">
                                 <a id="ke" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Create Group</a>
                             </li>
+
+                            <li onClick={changeEditProfileModalDisplay} className="cursor-pointer">
+                                <a className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Edit Profile</a>
+                            </li>
                                             
-                       
-                        <li onClick={handleLogout} className="cursor-pointer">
-                            <a id="ke" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Sign out</a>
-                        </li>
+                            <li onClick={handleLogout} className="cursor-pointer">
+                                <a id="ke" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Sign out</a>
+                            </li>
                         </ul>
                     </div>
                 </div>

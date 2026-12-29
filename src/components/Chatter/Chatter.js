@@ -5,7 +5,7 @@ import { ChatterContext } from '../../contexts/ChatterContext';
 import { faArrowLeft,faPaperPlane,faFile,faPhone} from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Message from '../../components/Message/Message';
-import { main_route,main_api_route,backend_images_route,showEditProfileModal,getCurrentUser,getCurrentUserToken,isChatAndSenderSame,subscribeSocket,subs_video_channel} from '../../utilities/ExtraUtility';
+import { main_route,main_api_route,showEditProfileModal,getCurrentUser,getCurrentUserToken,isChatAndSenderSame,subscribeSocket,subs_video_channel} from '../../utilities/ExtraUtility';
 
 let channel = subscribeSocket();
 let video_channel = subs_video_channel();
@@ -435,7 +435,7 @@ function Chatter() {
                   </div>
             
                   <div className='flex justify-center items-center'>
-                    <div id="profile_icon" className='my-10 shadow-xl bg-no-repeat w-0 h-0 bg-contain rounded-full bg-center sm:w-20 sm:h-20 md:w-40 md:h-40 lg:w-60 lg:h-60' style={{backgroundSize:'cover',backgroundImage:`url(${backend_images_route}${getCurrentUser().icon})`}}></div>
+                    <div id="profile_icon" className='my-10 shadow-xl bg-no-repeat w-0 h-0 bg-contain rounded-full bg-center sm:w-20 sm:h-20 md:w-40 md:h-40 lg:w-60 lg:h-60' style={{backgroundSize:'cover',backgroundImage:`url(${getCurrentUser().icon})`}}></div>
                   </div>
 
                 </div>
@@ -470,15 +470,15 @@ function Chatter() {
                           (<div className='bg-no-repeat w-12 h-12 bg-cover rounded-full bg-center' style={{backgroundSize:'cover'}}></div>)
                           :  
                           (!('message_type' in dataFromLeftPanel))?
-                            (<div className='shadow-md bg-no-repeat w-12 h-12 bg-cover rounded-full bg-center md:w-12 md:h-12' style={{backgroundSize:'cover',backgroundImage:`url(${backend_images_route}${dataFromLeftPanel.icon})`}}></div>)
+                            (<div className='shadow-md bg-no-repeat w-12 h-12 bg-cover rounded-full bg-center md:w-12 md:h-12' style={{backgroundSize:'cover',backgroundImage:`url(${dataFromLeftPanel.icon})`}}></div>)
                             :                      
                             (dataFromLeftPanel.message_type.indexOf("group") > -1)?
-                              (<div className='shadow-md bg-no-repeat w-12 h-12 bg-cover rounded-full bg-center md:w-12 md:h-12' style={{backgroundSize:'cover',backgroundImage:`url(${backend_images_route}${dataFromLeftPanel.icon})`}}></div>)
+                              (<div className='shadow-md bg-no-repeat w-12 h-12 bg-cover rounded-full bg-center md:w-12 md:h-12' style={{backgroundSize:'cover',backgroundImage:`url(${dataFromLeftPanel.icon})`}}></div>)
                               :
                               (dataFromLeftPanel.sender_id == this_user)?
-                                (<div className='shadow-md bg-no-repeat w-12 h-12 bg-cover rounded-full bg-center md:w-12 md:h-12' style={{backgroundSize:'cover',backgroundImage:`url(${backend_images_route}${dataFromLeftPanel.receiver_icon})`}}></div>)
+                                (<div className='shadow-md bg-no-repeat w-12 h-12 bg-cover rounded-full bg-center md:w-12 md:h-12' style={{backgroundSize:'cover',backgroundImage:`url(${dataFromLeftPanel.receiver_icon})`}}></div>)
                                 :
-                                (<div className='shadow-md bg-no-repeat w-12 h-12 bg-cover rounded-full bg-center md:w-12 md:h-12' style={{backgroundSize:'cover',backgroundImage:`url(${backend_images_route}${dataFromLeftPanel.sender_icon})`}}></div>)
+                                (<div className='shadow-md bg-no-repeat w-12 h-12 bg-cover rounded-full bg-center md:w-12 md:h-12' style={{backgroundSize:'cover',backgroundImage:`url(${dataFromLeftPanel.sender_icon})`}}></div>)
                       }
                   </div>
                   <div className="ml-4">
